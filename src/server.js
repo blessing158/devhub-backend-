@@ -7,6 +7,7 @@ const { Server } = require("socket.io");
 const rateLimit = require("express-rate-limit");
 
 const { checkDatabase } = require("./db");
+const { router: authRouter } = require("./auth");
 
 const app = express();
 const server = http.createServer(app);
@@ -21,6 +22,7 @@ const io = new Server(server, {
 app.use(helmet());
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
+app.use("/api/auth", authRouter);
 
 app.use("/api", rateLimit({
     windowMs: 15 * 60 * 1000,
